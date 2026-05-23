@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mental Health – Sober Life Wellness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+ <style>
+    :root {
+      /* Color Palette: Light Blue + Dark Slate + Blue Accent */
+      --slate-900:    #0F172A;
+      --slate-800:    #1F2937;
+      --slate-700:    #374151;
+      --slate-600:    #4B5563;
+      --blue-accent:  #60A5FA;
+      --blue-dark:    #3B82F6;
+      --blue-light:   #93BBFD;
+      --cream:        #F8FAFC;
+      --cream-dark:   #E0F2FE;
+      --white:        #FFFFFF;
+      --text-dark:    #0F172A;
+      --text-mid:     #374151;
+      --text-light:   #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--slate-800);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    .mh-section {
+      background: var(--slate-800);
+      font-family: 'DM Sans', sans-serif;
+      padding: 72px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mh-section::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: var(--slate-700);
+      opacity: 0.5;
+    }
+
+    .mh-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      opacity: 0.15;
+    }
+
+    .mh-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mh-label {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      border: 1px solid var(--blue-dark);
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .mh-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      max-width: 560px;
+    }
+
+    .mh-heading em {
+      color: var(--blue-light);
+      font-style: italic;
+    }
+
+    .mh-subtext {
+      font-size: 15px;
+      color: var(--slate-400);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 0 52px;
+      font-weight: 300;
+    }
+
+    .mh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .mh-card {
+      background: var(--slate-700);
+      border: 1px solid var(--slate-600);
+      border-radius: 16px;
+      padding: 32px 28px 28px;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mh-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .mh-card:hover {
+      border-color: var(--blue-accent);
+      transform: translateY(-4px);
+    }
+
+    .mh-card:hover::before {
+      opacity: 1;
+    }
+
+    .mh-card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--slate-600);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border: 1px solid var(--blue-dark);
+    }
+
+    .mh-card-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--blue-light);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mh-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--cream);
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .mh-card-desc {
+      font-size: 13px;
+      color: var(--slate-400);
+      line-height: 1.65;
+      font-weight: 300;
+      margin: 0 0 20px;
+    }
+
+    .mh-card-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--blue-accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .mh-card:hover .mh-card-link {
+      gap: 10px;
+    }
+
+    .mh-card-link::after {
+      content: '→';
+    }
+
+    .mh-divider {
+      width: 56px;
+      height: 2px;
+      background: var(--blue-dark);
+      margin: 0 0 48px;
+      border-radius: 2px;
+    }
+
+    .mh-footer-note {
+      margin-top: 48px;
+      background: var(--slate-700);
+      border: 1px solid var(--slate-600);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .mh-footer-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-dark);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mh-footer-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--cream);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mh-footer-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .mh-footer-text p {
+      font-size: 13px;
+      color: var(--slate-400);
+      margin: 0;
+      font-weight: 300;
+    }
+
+    .mh-cta {
+      margin-left: auto;
+      background: var(--blue-accent);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .mh-cta:hover {
+      background: var(--blue-light);
+      color: var(--slate-800);
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar"><div class="top-bar-inner"><span class="top-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.59 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.08a16 16 0 006 6l1.44-1.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+91 98765 43210</span><span class="top-bar-divider">|</span><span class="top-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.59 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.08a16 16 0 006 6l1.44-1.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+91 87654 32109</span><span class="top-bar-right">24/7 Helpline — We're Always Here For You</span></div></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#C8A96E" stroke-width="2"/><path d="M20 8 C14 14 12 18 14 22 C16 26 24 26 26 22 C28 18 26 14 20 8Z" fill="#C8A96E" opacity="0.6"/><path d="M20 12 L20 32" stroke="#C8A96E" stroke-width="1.5"/></svg></div><div class="logo-text"><span class="logo-main">Sober Life Wellness</span><span class="logo-sub">Rehabilitation Centre</span></div></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="has-dropdown"><a href="drug-addiction.html" class="nav-link ">Drug Addiction <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="dropdown"><li><a href="#marijuana">Marijuana</a></li><li><a href="#meth">Meth</a></li><li><a href="#cocaine">Cocaine</a></li><li><a href="#heroin">Heroin</a></li><li><a href="#prescription">Prescription Drugs</a></li><li><a href="#mdma">MDMA</a></li></ul>
+      </li>
+      <li class="has-dropdown"><a href="behavioural-addiction.html" class="nav-link">Behavioural Addiction <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="dropdown"><li><a href="behavioural-addiction.html#sexual">Sexual Addiction</a></li><li><a href="behavioural-addiction.html#gambling">Gambling</a></li><li><a href="behavioural-addiction.html#gaming">Gaming</a></li><li><a href="behavioural-addiction.html#internet">Internet</a></li></ul>
+      </li>
+      <li><a href="alcohol-addiction.html" class="nav-link">Alcohol Addiction</a></li>
+      <li class="has-dropdown"><a href="mental-health.html" class="nav-link">Mental Health <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="dropdown"><li><a href="mental-health.html#depression">Depression</a></li><li><a href="mental-health.html#trauma">Trauma & PTSD</a></li><li><a href="mental-health.html#ocd">OCD</a></li><li><a href="mental-health.html#bipolar">Bipolar</a></li><li><a href="mental-health.html#personality">Personality Disorder</a></li></ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<section class="mh-section" aria-labelledby="mh-heading">
+  <h2 class="sr-only" id="mh-heading">Mental Health Services at Sober Life Wellness Rehabilitation Centre</h2>
+  <div class="mh-inner">
+
+    <span class="mh-label">Mental Health Support</span>
+    <h2 class="mh-heading">Healing the <em>mind</em> is where recovery begins</h2>
+    <div class="mh-divider"></div>
+    <p class="mh-subtext">At Sober Life Wellness Rehabilitation Centre, we recognise that addiction is deeply intertwined with mental health. Our clinical team provides compassionate, evidence-based care for co-occurring conditions.</p>
+
+    <div class="mh-grid">
+
+      <!-- Depression -->
+      <div class="mh-card">
+        <div class="mh-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/>
+            <path d="M12 6v6l4 2"/>
+            <rect x="15" y="21" width="35" height="28" rx="15"/>
+          </svg>
+        </div>
+        <h3 class="mh-card-title">Depression</h3>
+        <p class="mh-card-desc">Depression is a serious mental health condition that affects how a person thinks, feels, and functions in daily life. It goes far beyond temporary sadness or stress and can lead to persistent feelings of hopelessness, fatigue, low self-worth, and loss of interest in activities once enjoyed. Many individuals struggling with depression also experience changes in sleep, appetite, concentration, and emotional balance, making even simple daily tasks feel overwhelming. Without proper support, depression can impact relationships, work performance, physical health, and overall quality of life. However, recovery is possible with the right care and guidance.</p>
+        
+      </div>
+
+      <!-- Trauma & PTSD -->
+      <div class="mh-card">
+        <div class="mh-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 9V8a3 3 0 0 1 6 0v1"/>
+            <path d="M9 12h6"/>
+            <path d="M9 15h6"/>
+            <rect x="15" y="21" width="35" height="28" rx="15"/>
+          </svg>
+        </div>
+        <h3 class="mh-card-title">Trauma & PTSD</h3>
+        <p class="mh-card-desc">Trauma and PTSD can develop after experiencing deeply distressing or life-threatening events such as abuse, accidents, violence, or loss. These experiences may leave individuals feeling anxious, emotionally numb, constantly alert, or overwhelmed by painful memories and flashbacks. PTSD can affect sleep, relationships, concentration, and everyday functioning, often making it difficult to feel safe or in control. Healing from trauma takes time, compassion, and professional support. Through trauma-informed therapy and evidence-based treatment approaches, individuals can process painful experiences, rebuild emotional resilience, and regain a sense of safety, stability, and confidence in their daily lives and future relationships.</p>
+        
+      </div>
+
+      <!-- OCD -->
+      <div class="mh-card">
+        <div class="mh-card-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </div>
+        <h3 class="mh-card-title">OCD</h3>
+        <p class="mh-card-desc">Obsessive-Compulsive Disorder (OCD) is a mental health condition marked by unwanted thoughts, fears, or urges that lead to repetitive behaviours or rituals. These compulsions are often performed to reduce anxiety, but they can interfere with daily life, relationships, and emotional wellbeing. Individuals with OCD may feel trapped in a cycle of intrusive thoughts and repetitive actions. With proper support, therapy, and evidence-based treatment approaches such as Exposure and Response Prevention (ERP), individuals can learn to manage symptoms, reduce anxiety, and regain control over their thoughts and behaviours.
+</p>
+        
+      </div>
+
+      <!-- Bipolar Disorder -->
+      <div class="mh-card">
+        <div class="mh-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/>
+            <path d="M8 9h.01M16 9h.01"/>
+            <path d="M8 13s1.5 3 4 3 4-3 4-3"/>
+          </svg>
+        </div>
+        <h3 class="mh-card-title">Bipolar Disorder</h3>
+        <p class="mh-card-desc">Bipolar disorder is a mental health condition characterised by intense shifts in mood, energy, and behaviour. Individuals may experience periods of emotional highs, known as mania or hypomania, followed by episodes of depression that can affect daily functioning and relationships. These mood changes can impact sleep, decision-making, concentration, and overall emotional stability. Living with bipolar disorder can feel overwhelming, but effective treatment and support can make a significant difference. Through therapy, lifestyle management, and professional care, individuals can learn to manage symptoms, maintain emotional balance, and build healthier, more stable, and fulfilling lives over time.
+</p>
+        
+      </div>
+
+      <!-- Personality Disorder -->
+      <div class="mh-card">
+        <div class="mh-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 class="mh-card-title">Personality Disorder</h3>
+        <p class="mh-card-desc">Multiple Personality Disorder, now clinically known as Dissociative Identity Disorder (DID), is a complex mental health condition often linked to severe trauma or prolonged emotional distress. Individuals with DID may experience disruptions in memory, identity, emotions, and behaviour, sometimes feeling as though different identities or personality states are present. These experiences can affect relationships, daily functioning, and emotional wellbeing. With compassionate, trauma-informed therapy and long-term psychological support, individuals can work toward understanding their experiences, improving emotional stability, and developing healthier coping mechanisms to regain a greater sense of control, safety, and personal identity in everyday life.
+</p>
+        
+      </div>
+
+    </div>
+
+    <!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>You Don't Have to Face This Alone</h2>
+    <p>Reaching out is the bravest thing you'll ever do. Our team is available 24/7 — call, WhatsApp, or walk in. No judgement. Just help.</p>
+    <div class="cta-actions">
+      <a href="tel:+919876543210" class="btn-primary">Call Us Now</a>
+      <a href="https://wa.me/919876543210" target="_blank" class="btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.893 2C6.427 2 2 6.427 2 11.893c0 1.994.584 3.847 1.594 5.401L2 22l4.833-1.567A9.878 9.878 0 0011.893 22c5.466 0 9.893-4.427 9.893-9.893S17.359 2 11.893 2zm0 18.107a8.19 8.19 0 01-4.18-1.144l-.3-.178-3.098 1.005.987-3.011-.195-.31A8.194 8.194 0 013.7 11.893c0-4.518 3.675-8.194 8.193-8.194 4.519 0 8.194 3.676 8.194 8.194s-3.675 8.214-8.194 8.214z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo footer-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#C8A96E" stroke-width="2"/>
+            <path d="M20 8 C14 14 12 18 14 22 C16 26 24 26 26 22 C28 18 26 14 20 8Z" fill="#C8A96E" opacity="0.6"/>
+            <path d="M20 12 L20 32" stroke="#C8A96E" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Sober Life Wellness</span>
+          <span class="logo-sub">Rehabilitation Centre</span>
+        </div>
+      </a>
+      <p class="footer-tagline">Transforming lives through compassion, science, and unwavering support. Your journey to recovery starts here.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="drug-addiction.html">Drug Addiction</a></li>
+        <li><a href="alcohol-addiction.html">Alcohol Addiction</a></li>
+        <li><a href="behavioural-addiction.html">Behavioural Addiction</a></li>
+        <li><a href="mental-health.html">Mental Health</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h5>Treatment Programs</h5>
+      <ul>
+        <li><a href="drug-addiction.html#marijuana">Marijuana Addiction</a></li>
+        <li><a href="drug-addiction.html#cocaine">Cocaine Addiction</a></li>
+        <li><a href="drug-addiction.html#meth">Meth Addiction</a></li>
+        <li><a href="behavioural-addiction.html#gambling">Gambling Addiction</a></li>
+        <li><a href="mental-health.html#depression">Depression</a></li>
+        <li><a href="mental-health.html#trauma">Trauma & PTSD</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact Us</h5>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.59 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.08a16 16 0 006 6l1.44-1.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <span>+91 98765 43210</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.59 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.08a16 16 0 006 6l1.44-1.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <span>+91 87654 32109</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>soberlifewellness@gmail.com</span>
+      </div>
+      <div class="footer-contact-item align-start">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:3px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>123, Wellness Avenue, Near Civil Hospital,<br>Ahmedabad, Gujarat – 380001, India</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Sober Life Wellness Rehabilitation Centre. All Rights Reserved.</p>
+    <p>Confidentiality Guaranteed | Licensed & Accredited Centre</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.893 2C6.427 2 2 6.427 2 11.893c0 1.994.584 3.847 1.594 5.401L2 22l4.833-1.567A9.878 9.878 0 0011.893 22c5.466 0 9.893-4.427 9.893-9.893S17.359 2 11.893 2zm0 18.107a8.19 8.19 0 01-4.18-1.144l-.3-.178-3.098 1.005.987-3.011-.195-.31A8.194 8.194 0 013.7 11.893c0-4.518 3.675-8.194 8.193-8.194 4.519 0 8.194 3.676 8.194 8.194s-3.675 8.214-8.194 8.214z"/></svg>
+  <span class="wa-tooltip">Chat with us</span>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
+
+  </div>
+</section>
+
+</body>
+</html>
